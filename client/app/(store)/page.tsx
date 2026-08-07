@@ -1,4 +1,5 @@
 import CategoryGrid from "@/components/home/CategoryGrid";
+import FeatureStrip from "@/components/home/FeatureStrip";
 import HeroCarousel from "@/components/home/HeroCarousel";
 import PhilosophySection from "@/components/home/PhilosophySection";
 import ProcessSection from "@/components/home/ProcessSection";
@@ -11,6 +12,9 @@ export default function Home() {
       <div className="px-3 sm:px-4 pt-4 sm:pt-8 lg:pt-10">
         <HeroCarousel />
       </div>
+
+      {/* Trust & Feature Strip Section */}
+      <FeatureStrip />
 
       {/* Category Grid Section */}
       <CategoryGrid />

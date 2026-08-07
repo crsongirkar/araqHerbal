@@ -115,7 +115,7 @@ export default function HeroCarousel() {
       onTouchStart={onTouchStart}
       onTouchMove={onTouchMove}
       onTouchEnd={onTouchEnd}
-      className="relative w-full max-w-7xl mx-auto mb-10 sm:mb-16 overflow-hidden rounded-2xl sm:rounded-3xl shadow-sm border border-[#e0e7e2]"
+      className="relative w-full max-w-7xl mx-auto mb-4 sm:mb-6 overflow-hidden rounded-2xl sm:rounded-3xl shadow-sm border border-[#e0e7e2]"
     >
       {/* Grid Pattern Overlay */}
       <div 
