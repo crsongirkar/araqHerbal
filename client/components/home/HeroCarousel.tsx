@@ -5,17 +5,17 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
-// Default slides fallback
+// Default slides fallback (Synchronized with production server database)
 const DEFAULT_SLIDES = [
   {
     id: 1,
     tagline: "100% ORGANIC & HANDCRAFTED",
     title: "Herbal Elixirs & Botanical Remedies",
-    description: "Infused with organic plant oils, raw mineral salts, and therapeutic essential oils. Hand-poured in small batches for genuine wellness.",
+    description: "handcrafted natural soap made through cold and hot process techniques, enriched with Tusah silk for a luxuriously creamy, smooth lather. Filled with skin-loving oils and free from harsh chemicals, it cleanses gently while leaving the skin soft, nourished, and beautifully refreshed",
     buttonText: "Shop Collection",
     buttonLink: "/shop",
-    image: "/uploads/1781460232213-whatsapp_image_2026-03-25_at_09_46_46.jpeg",
-    bgClass: "from-stone-100 via-stone-50 to-stone-100/60"
+    image: "/uploads/1781686693448-gemini_generated_image_.png",
+    bgClass: "bg-[#0f4c3a]"
   },
   {
     id: 2,
@@ -25,7 +25,7 @@ const DEFAULT_SLIDES = [
     buttonText: "View Repair Bar",
     buttonLink: "/product/2",
     image: "/uploads/1781543744492-whatsapp_image_2026-03-25_at_09_46_44.jpeg",
-    bgClass: "from-stone-50 via-stone-100 to-stone-50"
+    bgClass: "bg-[#0f4c3a]"
   },
   {
     id: 3,
@@ -35,7 +35,7 @@ const DEFAULT_SLIDES = [
     buttonText: "Explore Muscle Relief",
     buttonLink: "/product/1",
     image: "/uploads/1781543779499-whatsapp_image_2026-03-25_at_09_47_30.jpeg",
-    bgClass: "from-stone-100 via-stone-50 to-stone-100/50"
+    bgClass: "bg-[#0f4c3a]"
   }
 ];
 
@@ -105,7 +105,11 @@ export default function HeroCarousel() {
            bgClass.includes("-950") || 
            bgClass.includes("-800") || 
            bgClass.includes("-700") || 
-           bgClass.includes("-600");
+           bgClass.includes("-600") ||
+           bgClass.includes("#0f4c3a") ||
+           bgClass.includes("#0c4030") ||
+           bgClass.includes("#134e4a") ||
+           bgClass.includes("dark");
   };
 
   if (slides.length === 0) return null;
