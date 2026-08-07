@@ -10,7 +10,7 @@ const BLOG_POSTS = [
     excerpt: "Discover why we cure our handcrafted bars for exactly six weeks, and how this slow process preserves the active botanical nutrients for your skin.",
     date: "June 12, 2026",
     category: "Craftsmanship",
-    image: "https://images.unsplash.com/photo-1546554137-f86b9593a222?q=80&w=600&auto=format&fit=crop",
+    image: "/uploads/1781455744079-whatsapp_image_2026-03-25_at_09_46_44__1_.jpeg",
     readTime: "5 min read"
   },
   {
@@ -19,7 +19,7 @@ const BLOG_POSTS = [
     excerpt: "An in-depth look at magnesium absorption through body care rituals. Learn how our Magnesium Muscle Relief Elixir helps soothe tired muscles naturally.",
     date: "June 08, 2026",
     category: "Herbal Remedies",
-    image: "https://images.unsplash.com/photo-1546554137-f86b9593a222?q=80&w=600&auto=format&fit=crop",
+    image: "/uploads/1781543779499-whatsapp_image_2026-03-25_at_09_47_30.jpeg",
     readTime: "4 min read"
   },
   {
@@ -28,7 +28,7 @@ const BLOG_POSTS = [
     excerpt: "Redness, dry patches, and sensitivity? These five wild-harvested herbs and raw butter bases offer intense repair and natural protection.",
     date: "May 28, 2026",
     category: "Skin Health",
-    image: "https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?q=80&w=600&auto=format&fit=crop",
+    image: "/uploads/1781543744492-whatsapp_image_2026-03-25_at_09_46_44.jpeg",
     readTime: "6 min read"
   },
   {
@@ -37,7 +37,7 @@ const BLOG_POSTS = [
     excerpt: "Exploring the antibacterial properties of pure steam-distilled tea tree oil and organic neem leaf extracts for active and athletic lifestyles.",
     date: "May 15, 2026",
     category: "Ingredients",
-    image: "https://images.unsplash.com/photo-1590439471364-192aa70c0c53?q=80&w=600&auto=format&fit=crop",
+    image: "/uploads/1781550228803-whatsapp_image_2026-03-25_at_09_46_44_copy.jpeg",
     readTime: "3 min read"
   }
 ];

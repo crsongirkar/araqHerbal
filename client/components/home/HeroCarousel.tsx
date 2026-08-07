@@ -14,7 +14,7 @@ const DEFAULT_SLIDES = [
     description: "Infused with organic plant oils, raw mineral salts, and therapeutic essential oils. Hand-poured in small batches for genuine wellness.",
     buttonText: "Shop Collection",
     buttonLink: "/shop",
-    image: "https://images.unsplash.com/photo-1546554137-f86b9593a222?q=80&w=600&auto=format&fit=crop",
+    image: "/uploads/1781460232213-whatsapp_image_2026-03-25_at_09_46_46.jpeg",
     bgClass: "from-stone-100 via-stone-50 to-stone-100/60"
   },
   {
@@ -24,7 +24,7 @@ const DEFAULT_SLIDES = [
     description: "An intensive moisturizing bar crafted with pure wild-harvested Kokum butter to deeply hydrate and repair dry, compromised skin.",
     buttonText: "View Repair Bar",
     buttonLink: "/product/2",
-    image: "https://images.unsplash.com/photo-1608248597481-496100c80836?q=80&w=600&auto=format&fit=crop",
+    image: "/uploads/1781543744492-whatsapp_image_2026-03-25_at_09_46_44.jpeg",
     bgClass: "from-stone-50 via-stone-100 to-stone-50"
   },
   {
@@ -34,7 +34,7 @@ const DEFAULT_SLIDES = [
     description: "Melt away muscle tension and physical stress with raw magnesium chloride, Epsom salts, and calming wild lavender essential oils.",
     buttonText: "Explore Muscle Relief",
     buttonLink: "/product/1",
-    image: "https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?q=80&w=600&auto=format&fit=crop",
+    image: "/uploads/1781543779499-whatsapp_image_2026-03-25_at_09_47_30.jpeg",
     bgClass: "from-stone-100 via-stone-50 to-stone-100/50"
   }
 ];
