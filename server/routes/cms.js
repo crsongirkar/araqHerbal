@@ -272,17 +272,22 @@ router.put("/orders", adminAuth, async (req, res) => {
     const { id, status } = req.body;
     if (id == null) return res.status(400).json({ error: "Order ID is required" });
 
-    // Robust ID matching: match numeric id, string id, or Mongoose _id
+    // Robust ID matching without causing Mongoose CastError
+    let order = null;
     const numId = Number(id);
-    const queryConditions = [{ id: id }];
+
     if (!isNaN(numId)) {
-      queryConditions.push({ id: numId });
-    }
-    if (mongoose.Types.ObjectId.isValid(id)) {
-      queryConditions.push({ _id: id });
+      order = await Order.findOne({ id: numId });
     }
 
-    const order = await Order.findOne({ $or: queryConditions });
+    if (!order && typeof id === "string" && /^[0-9a-fA-F]{24}$/.test(id)) {
+      order = await Order.findOne({ _id: id });
+    }
+
+    if (!order) {
+      order = await Order.findOne({ id: String(id) });
+    }
+
     if (!order) return res.status(404).json({ error: `Order #${id} not found` });
 
     const oldStatus = order.status;
