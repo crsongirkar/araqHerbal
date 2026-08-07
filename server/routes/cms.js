@@ -270,19 +270,31 @@ router.post("/orders", async (req, res) => {
 router.put("/orders", adminAuth, async (req, res) => {
   try {
     const { id, status } = req.body;
-    if (!id) return res.status(400).json({ error: "Order ID is required" });
+    if (id == null) return res.status(400).json({ error: "Order ID is required" });
 
-    const order = await Order.findOne({ id: parseInt(id) });
-    if (!order) return res.status(404).json({ error: "Order not found" });
+    // Robust ID matching: match numeric id, string id, or Mongoose _id
+    const numId = Number(id);
+    const queryConditions = [{ id: id }];
+    if (!isNaN(numId)) {
+      queryConditions.push({ id: numId });
+    }
+    if (mongoose.Types.ObjectId.isValid(id)) {
+      queryConditions.push({ _id: id });
+    }
+
+    const order = await Order.findOne({ $or: queryConditions });
+    if (!order) return res.status(404).json({ error: `Order #${id} not found` });
 
     const oldStatus = order.status;
 
     // Validate stock changes if reverting a cancelled order
     if (oldStatus === "Cancelled" && status && status !== "Cancelled") {
-      for (const item of order.items) {
+      for (const item of (order.items || [])) {
+        if (!item || item.id == null) continue;
         const product = await Product.findOne({ id: item.id });
         if (!product) {
-          return res.status(404).json({ error: `Product "${item.name}" not found.` });
+          console.warn(`Product ID ${item.id} not found when restoring order #${order.id}`);
+          continue;
         }
         if (product.stock < item.quantity) {
           return res.status(400).json({ error: `Cannot restore order. Insufficient stock for "${item.name}". Only ${product.stock} available.` });
@@ -290,7 +302,8 @@ router.put("/orders", adminAuth, async (req, res) => {
       }
 
       // Deduct stock again
-      for (const item of order.items) {
+      for (const item of (order.items || [])) {
+        if (!item || item.id == null) continue;
         await Product.updateOne(
           { id: item.id },
           { $inc: { stock: -item.quantity } }
@@ -299,7 +312,8 @@ router.put("/orders", adminAuth, async (req, res) => {
     }
     // Restore stock if transitioning to Cancelled
     else if (status === "Cancelled" && oldStatus !== "Cancelled") {
-      for (const item of order.items) {
+      for (const item of (order.items || [])) {
+        if (!item || item.id == null) continue;
         await Product.updateOne(
           { id: item.id },
           { $inc: { stock: item.quantity } }
@@ -311,7 +325,8 @@ router.put("/orders", adminAuth, async (req, res) => {
     await order.save();
     return res.json(order);
   } catch (error) {
-    return res.status(500).json({ error: "Failed to update order" });
+    console.error("Failed to update order:", error);
+    return res.status(500).json({ error: error.message || "Failed to update order" });
   }
 });
 
