@@ -74,29 +74,45 @@ const FEATURES = [
   }
 ];
 
+// Tripled list for seamless infinite rotation marquee
+const ROTATING_FEATURES = [...FEATURES, ...FEATURES, ...FEATURES];
+
 export default function FeatureStrip() {
   return (
-    <section className="w-full bg-[#fcfdfc] border-y border-[#e2eae4] py-3 sm:py-4 my-6 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4">
-        {/* Responsive Grid / Scroll Container */}
-        <div className="flex items-center justify-between overflow-x-auto no-scrollbar scroll-smooth gap-4 md:gap-0 divide-x divide-[#e2eae4]/80">
-          {FEATURES.map((item) => (
-            <div
-              key={item.id}
-              className="flex items-center gap-3 px-4 sm:px-6 shrink-0 md:shrink md:flex-1 justify-start md:justify-center first:pl-0 last:pr-0"
-            >
-              {item.icon}
-              <div className="text-left">
-                <h4 className="text-xs sm:text-sm font-semibold text-[#1e2521] leading-tight whitespace-nowrap">
-                  {item.title}
-                </h4>
-                <p className="text-[11px] sm:text-xs text-[#5c6b62] leading-tight mt-0.5 whitespace-nowrap">
-                  {item.description}
-                </p>
-              </div>
+    <section className="w-full bg-[#fcfdfc] border-y border-[#e2eae4] py-3 sm:py-4 my-6 overflow-hidden relative">
+      <style>{`
+        @keyframes marqueeTrack {
+          0% { transform: translateX(0%); }
+          100% { transform: translateX(-33.333333%); }
+        }
+        .animate-marquee-strip {
+          display: flex;
+          width: max-content;
+          animation: marqueeTrack 28s linear infinite;
+        }
+        .animate-marquee-strip:hover {
+          animation-play-state: paused;
+        }
+      `}</style>
+
+      {/* Infinite Rotating Marquee Track */}
+      <div className="animate-marquee-strip flex items-center">
+        {ROTATING_FEATURES.map((item, idx) => (
+          <div
+            key={`${item.id}-${idx}`}
+            className="flex items-center gap-3 px-6 sm:px-8 border-r border-[#e2eae4]/80 shrink-0"
+          >
+            {item.icon}
+            <div className="text-left">
+              <h4 className="text-xs sm:text-sm font-semibold text-[#1e2521] leading-tight whitespace-nowrap">
+                {item.title}
+              </h4>
+              <p className="text-[11px] sm:text-xs text-[#5c6b62] leading-tight mt-0.5 whitespace-nowrap">
+                {item.description}
+              </p>
             </div>
-          ))}
-        </div>
+          </div>
+        ))}
       </div>
     </section>
   );
