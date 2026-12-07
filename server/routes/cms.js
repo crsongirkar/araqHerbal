@@ -327,7 +327,7 @@ router.put("/orders", adminAuth, async (req, res) => {
     }
 
     order.status = status || order.status;
-    await order.save();
+    await Order.updateOne({ _id: order._id }, { $set: { status: order.status } });
     return res.json(order);
   } catch (error) {
     console.error("Failed to update order:", error);

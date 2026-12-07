@@ -258,7 +258,7 @@ Please confirm my order. Thank you! 🌿`;
 
     try {
       const options = {
-        key: "rzp_test_T3QHGDeb3QU0jo",
+        key: "rzp_test_U924OQf5oBy6Hr",
         amount: Math.round(total * 100),
         currency: "INR",
         name: "ARAQ Herbal",

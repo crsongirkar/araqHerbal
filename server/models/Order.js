@@ -12,7 +12,7 @@ const OrderSchema = new mongoose.Schema({
   id: { type: Number, unique: true },
   customerName: { type: String, required: true },
   customerEmail: { type: String, required: true },
-  customerPhone: { type: String, required: true },
+  customerPhone: { type: String, default: "" },
   items: [OrderItemSchema],
   subtotal: { type: Number, required: true },
   shipping: { type: Number, required: true },
